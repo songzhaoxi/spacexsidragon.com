@@ -1,0 +1,618 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="description" content="SpaceXSIDragon — 非官方粉丝追踪站，追踪埃隆·马斯克旗下火箭、星舰、龙飞船、超级智能、脑接口、电动车与星链的最新动态。全部摘要为本站自撰中文整理，附官方来源链接。" />
+<link rel="icon" href="data:," />
+<title>SpaceXSIDragon · 马斯克动态追踪 — 非官方粉丝站</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#060809;
+    --bg2:#0b0e10;
+    --panel:#101416;
+    --panel2:#151a1d;
+    --line:rgba(255,255,255,.12);
+    --line2:rgba(255,255,255,.07);
+    --text:#f2f4f3;
+    --muted:#a7b0ad;
+    --muted2:#7d8884;
+    --accent:#ff4a1f;
+    --accent2:#ffb199;
+    --teal:#3ee6c4;
+    --amber:#ffc24b;
+    --violet:#9db4ff;
+    --radius:18px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:"Noto Sans SC",system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:inherit}
+  button,a.btn,a.chip{min-height:44px}
+  .mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+
+  /* Disclaimer top */
+  .disclaimer{position:relative;z-index:30;background:#fff;color:#0a0a0a;text-align:center;padding:10px 16px;font-size:13.5px;font-weight:700;line-height:1.5}
+  .disclaimer span{font-weight:500}
+  .disclaimer strong{background:#0a0a0a;color:#fff;padding:1px 7px;border-radius:999px;font-size:12px;letter-spacing:.04em;margin-right:6px;white-space:nowrap}
+
+  /* Nav */
+  header.nav{position:sticky;top:0;z-index:20;background:rgba(6,8,9,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line2)}
+  .nav-inner{max-width:1180px;margin:0 auto;padding:0 20px;height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .brand{display:flex;align-items:center;gap:11px;text-decoration:none;min-height:44px}
+  .brand-mark{width:36px;height:36px;border:1.5px solid #fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:17px;letter-spacing:-.05em;flex:none;line-height:1}
+  .brand-text{line-height:1.05}
+  .brand-text b{display:block;font-size:15px;letter-spacing:.06em}
+  .brand-text small{display:block;font-size:11px;color:var(--muted);letter-spacing:.14em;margin-top:2px}
+  nav.links{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+  nav.links a{text-decoration:none;font-size:14px;font-weight:500;color:var(--muted);padding:10px 12px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
+  nav.links a:hover{color:#fff;background:rgba(255,255,255,.07)}
+  @media(max-width:640px){
+    .nav-inner{height:auto;flex-direction:column;align-items:flex-start;padding-top:10px;padding-bottom:10px;gap:6px}
+    nav.links{justify-content:flex-start;width:100%}
+    nav.links a{padding:8px 10px;font-size:13.5px;min-height:40px}
+    .brand-text small{display:none}
+  }
+
+  .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+
+  /* Hero */
+  .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line2)}
+  #stars{position:absolute;inset:0;width:100%;height:100%;opacity:.85}
+  .hero-glow{position:absolute;width:720px;height:720px;right:-220px;top:-260px;background:radial-gradient(circle,rgba(255,74,31,.22) 0%,rgba(255,74,31,0) 62%);pointer-events:none}
+  .hero-inner{position:relative;padding-top:72px;padding-bottom:64px}
+  .hero-tag{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:12.5px;letter-spacing:.12em;color:var(--muted);background:rgba(255,255,255,.03)}
+  .hero-tag i{width:7px;height:7px;border-radius:50%;background:var(--teal);display:block;box-shadow:0 0 0 5px rgba(62,230,196,.15)}
+  h1.hero-title{margin:22px 0 0;font-size:clamp(34px,6.4vw,76px);line-height:1.08;font-weight:900;letter-spacing:-.01em}
+  h1.hero-title em{font-style:normal;color:var(--accent)}
+  .hero-sub{margin:22px 0 0;max-width:700px;font-size:clamp(16px,2vw,19px);color:var(--muted);line-height:1.75}
+  .hero-sub strong{color:#fff}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-weight:700;font-size:15px;padding:12px 22px;border-radius:999px;border:1px solid transparent;cursor:pointer}
+  .btn-primary{background:#fff;color:#060809}
+  .btn-primary:hover{background:var(--accent2)}
+  .btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.28)}
+  .btn-ghost:hover{border-color:#fff}
+  .hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line2);border:1px solid var(--line2);margin-top:48px}
+  .stat{background:rgba(11,14,16,.92);padding:18px 18px 16px}
+  .stat b{display:block;font-size:clamp(20px,3vw,30px);line-height:1;font-weight:900}
+  .stat b span{color:var(--accent)}
+  .stat small{display:block;margin-top:7px;color:var(--muted);font-size:13px;line-height:1.45}
+  @media(max-width:760px){.hero-stats{grid-template-columns:1fr 1fr}.hero-inner{padding-top:52px;padding-bottom:44px}}
+
+  section{padding:72px 0}
+  .sec-head{margin-bottom:30px}
+  .sec-label{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.22em;color:var(--accent);text-transform:uppercase}
+  h2{margin:10px 0 0;font-size:clamp(28px,4.4vw,44px);line-height:1.12;font-weight:900;letter-spacing:-.01em}
+  .sec-desc{margin:12px 0 0;color:var(--muted);max-width:700px;font-size:16px}
+
+  /* Sectors */
+  .sectors{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  @media(max-width:980px){.sectors{grid-template-columns:1fr 1fr}}
+  @media(max-width:520px){.sectors{grid-template-columns:1fr}}
+  .sector{background:var(--panel);border:1px solid var(--line2);border-radius:var(--radius);padding:24px 22px 22px;display:flex;flex-direction:column;min-height:250px}
+  .sector:hover{border-color:rgba(255,255,255,.28)}
+  .s-glyph{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font-size:21px;background:#fff;color:#000;font-weight:900;line-height:1}
+  .sector:nth-child(2) .s-glyph{background:var(--accent);color:#fff}
+  .sector:nth-child(3) .s-glyph{background:var(--teal);color:#04211b}
+  .sector:nth-child(4) .s-glyph{background:var(--amber);color:#241a00}
+  .sector:nth-child(6) .s-glyph{background:var(--accent);color:#fff}
+  .sector:nth-child(7) .s-glyph{background:var(--teal);color:#04211b}
+  .sector:nth-child(8) .s-glyph{background:#0a0a0a;color:#fff;border:1px solid var(--line)}
+  .sector h3{margin:16px 0 0;font-size:20px;font-weight:900}
+  .sector h3 small{display:block;font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.16em;color:var(--muted2);font-weight:500;margin-top:3px}
+  .sector p{margin:10px 0 0;color:var(--muted);font-size:14.5px;flex:1}
+  .sector a{margin-top:16px;font-size:14px;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:6px;min-height:44px}
+  .sector a:hover{color:var(--accent2)}
+
+  /* News timeline */
+  .news-sec{background:var(--bg2);border-top:1px solid var(--line2);border-bottom:1px solid var(--line2)}
+  .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+  .chip{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:999px;padding:10px 18px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;display:inline-flex;align-items:center}
+  .chip[aria-pressed="true"]{background:#fff;color:#000;border-color:#fff}
+  .news-list{display:flex;flex-direction:column;gap:14px}
+  .news-card{background:var(--panel);border:1px solid var(--line2);border-radius:var(--radius);padding:26px;display:grid;grid-template-columns:150px 1fr auto;gap:24px;align-items:start}
+  @media(max-width:760px){.news-card{grid-template-columns:1fr;gap:12px;padding:22px}}
+  .news-date{font-family:"JetBrains Mono",monospace}
+  .news-date b{display:block;font-size:24px;line-height:1.1}
+  .news-date small{display:block;margin-top:6px;color:var(--muted2);font-size:12px;letter-spacing:.08em}
+  .badge{display:inline-block;margin-top:12px;font-size:11.5px;font-weight:700;letter-spacing:.06em;padding:4px 9px;border-radius:999px;border:1px solid var(--line)}
+  .badge.rocket{color:#ffb199;border-color:rgba(255,74,31,.5)}
+  .badge.ai{color:#c3d2ff;border-color:rgba(157,180,255,.45)}
+  .badge.brain{color:#8ff5dd;border-color:rgba(62,230,196,.4)}
+  .badge.plan{color:#ffd98a;border-color:rgba(255,194,75,.45)}
+  .news-card h3{margin:0;font-size:clamp(19px,2.5vw,25px);font-weight:900;line-height:1.35}
+  .news-card p{margin:10px 0 0;color:var(--muted);font-size:15px;max-width:660px}
+  .news-card p strong{color:#e8ecea}
+  .news-points{margin:12px 0 0;padding:0;list-style:none}
+  .news-points li{font-size:14px;color:#cfd6d3;padding:3px 0 3px 18px;position:relative}
+  .news-points li::before{content:"—";position:absolute;left:0;color:var(--accent)}
+  .news-note-line{margin-top:12px;color:var(--muted2);font-size:12.5px}
+  .src-link{white-space:nowrap;text-decoration:none;font-weight:700;font-size:14px;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:11px 16px;display:inline-flex;align-items:center;gap:6px;min-height:44px}
+  .src-link:hover{background:#fff;color:#000}
+  .feed-note{margin-top:16px;color:var(--muted2);font-size:13px}
+  .hidden{display:none !important}
+
+  /* Visual strip (self-drawn graphics, no photos) */
+  .visual-strip{display:grid;grid-template-columns:1.2fr .8fr;gap:14px;margin-top:14px}
+  @media(max-width:760px){.visual-strip{grid-template-columns:1fr}}
+  .viz{background:linear-gradient(160deg,#12181b,#0a0d0f);border:1px solid var(--line2);border-radius:22px;padding:26px;position:relative;overflow:hidden;min-height:220px}
+  .viz::after{content:attr(data-word);position:absolute;right:-6px;bottom:-20px;font-size:76px;font-weight:900;letter-spacing:-.03em;color:rgba(255,255,255,.045);line-height:1;pointer-events:none}
+  .viz h3{margin:0;font-size:20px;font-weight:900;position:relative;z-index:1}
+  .viz p{margin:10px 0 0;color:var(--muted);font-size:14.5px;max-width:520px;position:relative;z-index:1}
+  .orbit{position:relative;height:110px;margin-top:18px;z-index:1}
+  .orbit i{position:absolute;border:1px solid rgba(255,255,255,.16);border-radius:50%;display:block}
+  .orbit i:nth-child(1){width:200px;height:200px;left:-40px;top:-60px}
+  .orbit i:nth-child(2){width:130px;height:130px;left:-5px;top:-25px;border-color:rgba(62,230,196,.35)}
+  .orbit i:nth-child(3){width:12px;height:12px;background:var(--accent);border:0;left:96px;top:14px;box-shadow:0 0 0 6px rgba(255,74,31,.18)}
+  .orbit i:nth-child(4){width:8px;height:8px;background:var(--teal);border:0;left:150px;top:52px}
+  .viz-caption{margin-top:14px;color:var(--muted2);font-size:12.5px;position:relative;z-index:1}
+
+  /* Dual cards */
+  .dual{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:760px){.dual{grid-template-columns:1fr}}
+  .dual-card{border-radius:22px;padding:32px 28px;min-height:300px;display:flex;flex-direction:column}
+  .dual-card.light{background:#f2f3f1;color:#0b0e10}
+  .dual-card.dark{color:#fff;border:1px solid var(--line2);background:linear-gradient(150deg,#171c1f,#0e1214)}
+  .dual-card .k{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.2em;opacity:.65}
+  .dual-card h3{margin:12px 0 0;font-size:clamp(24px,3vw,32px);font-weight:900;line-height:1.2}
+  .dual-card p{margin:12px 0 0;font-size:15px;line-height:1.7;opacity:.85;flex:1}
+  .dual-card ul{margin:14px 0 0;padding:0;list-style:none}
+  .dual-card ul li{font-size:14.5px;padding:4px 0 4px 18px;position:relative;opacity:.9}
+  .dual-card ul li::before{content:"—";position:absolute;left:0;color:var(--accent)}
+  .dual-card.light ul li::before{color:#c22e0e}
+
+  /* Follow checklist */
+  .start-sec{background:var(--bg2);border-top:1px solid var(--line2)}
+  .start-grid{display:grid;grid-template-columns:1fr 1fr;gap:36px}
+  @media(max-width:860px){.start-grid{grid-template-columns:1fr}}
+  .checklist{list-style:none;margin:0;padding:0}
+  .checklist li{display:flex;gap:14px;padding:15px 0;border-bottom:1px solid var(--line2);font-size:15.5px}
+  .checklist li:last-child{border-bottom:0}
+  .tick{flex:none;width:26px;height:26px;border-radius:50%;background:var(--teal);color:#03211b;display:grid;place-items:center;font-weight:900;font-size:14px;margin-top:1px}
+  .checklist b{display:block;font-size:16px}
+  .checklist span{color:var(--muted);font-size:14px;display:block;margin-top:2px}
+  .checklist a{color:var(--accent2);text-decoration:none;font-weight:700}
+  .checklist a:hover{text-decoration:underline}
+  .start-box{background:var(--panel);border:1px solid var(--line2);border-radius:20px;padding:26px}
+  .start-box h3{margin:0;font-size:20px;font-weight:900}
+  .start-box p{color:var(--muted);font-size:14.5px;margin:10px 0 0}
+  .timeline-mini{margin:18px 0 0;padding:0;list-style:none}
+  .timeline-mini li{display:flex;gap:12px;padding:9px 0;font-size:14px;color:var(--muted)}
+  .timeline-mini .mono{color:var(--accent2);font-size:13px;flex:none;padding-top:2px}
+  .timeline-mini b{color:#fff}
+
+  footer{border-top:1px solid var(--line2);padding:48px 0 40px;background:#040506}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:28px}
+  @media(max-width:760px){.foot-grid{grid-template-columns:1fr}}
+  footer h4{margin:0 0 12px;font-size:13px;letter-spacing:.16em;color:var(--muted2);font-family:"JetBrains Mono",monospace;font-weight:500}
+  footer ul{list-style:none;margin:0;padding:0}
+  footer li a{text-decoration:none;color:var(--muted);font-size:14.5px;display:inline-flex;align-items:center;min-height:36px;padding:4px 0}
+  footer li a:hover{color:#fff}
+  .foot-brand{font-size:20px;font-weight:900;letter-spacing:.04em}
+  .foot-desc{color:var(--muted);font-size:14px;margin:10px 0 0;max-width:420px}
+  .foot-disclaimer{margin-top:34px;border:1px solid rgba(255,194,75,.35);background:rgba(255,194,75,.06);border-radius:14px;padding:18px 20px;font-size:14px;line-height:1.7;color:#e8e2cf}
+  .foot-disclaimer strong{color:var(--amber)}
+  .foot-bottom{margin-top:24px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--muted2);font-size:13px}
+  @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<div class="disclaimer" role="note">
+  <strong>非官方声明</strong>本站是非官方粉丝追踪站，<span>与 SpaceX、Tesla、Neuralink 等公司无关，不是任何公司的官网。</span> 全部摘要为本站自撰，原文请以各公司官网为准。
+</div>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#top" aria-label="SpaceXSIDragon 马斯克动态追踪首页">
+      <span class="brand-mark">S<span style="color:var(--accent)">×</span></span>
+      <span class="brand-text"><b>SPACEXSIDRAGON</b><small>FAN TRACKER · .COM</small></span>
+    </a>
+    <nav class="links" aria-label="页面导航">
+      <a href="#sectors">事业板块</a>
+      <a href="#news">最新动态</a>
+      <a href="#about">关于本站</a>
+      <a href="#follow">开始关注</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <div class="hero">
+    <canvas id="stars" aria-hidden="true"></canvas>
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="wrap hero-inner">
+      <span class="hero-tag"><i></i> 粉丝维护 · 追踪中 · 最近整理 2026-12-07</span>
+      <h1 class="hero-title">追踪埃隆·马斯克的<br><em>每一次发射与突破</em></h1>
+      <p class="hero-sub">本站由粉丝自发维护，专门追踪埃隆·马斯克旗下全部事业的最新动态：<strong>火箭与星舰、龙飞船、超级智能、脑接口、电动车与能源、星链卫星互联网</strong>。每条动态都用中文讲清重点、标明日期，并附上官方来源链接，方便你核对一手信息。</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#news">看最新动态 ↓</a>
+        <a class="btn btn-ghost" href="#sectors">先看事业板块</a>
+      </div>
+      <div class="hero-stats" aria-label="追踪概览">
+        <div class="stat"><b>8<span> 个</span></b><small>追踪板块：从火箭发射到 X 平台</small></div>
+        <div class="stat"><b>9<span> 条</span></b><small>2026 年已整理的重点动态（持续补充）</small></div>
+        <div class="stat"><b>6<span> 家</span></b><small>覆盖公司与项目：SpaceX、SpaceXSI、Neuralink、Tesla、星链、X</small></div>
+        <div class="stat"><b>100<span>%</span></b><small>摘要为本站自撰，每条附官方来源</small></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTORS -->
+  <section id="sectors">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-label">Ventures · 事业板块</div>
+        <h2>他手里的八条线</h2>
+        <p class="sec-desc">马斯克的事业横跨太空、人工智能、人脑、地面交通和互联网。下面按板块拆开介绍，每块都附官方入口——想看一手消息，直接点进官网。</p>
+      </div>
+      <div class="sectors">
+        <article class="sector">
+          <div class="s-glyph">↑</div>
+          <h3>火箭发射<small>SPACEX · LAUNCH</small></h3>
+          <p>一切的起点：用可重复使用的火箭把发射成本打下来。从猎鹰系列的高频发射，到一次次把卫星和货物送进轨道，这是他所有太空计划的地基。</p>
+          <a href="https://www.spacex.com" target="_blank" rel="noopener">官方 · spacex.com ↗</a>
+        </article>
+        <article class="sector">
+          <div class="s-glyph">★</div>
+          <h3>星舰<small>STARSHIP</small></h3>
+          <p>人类有史以来最大的运载系统，目标是完全快速复用。本站重点追踪它的每一次试飞：飞多高、回收成没成、带了什么货，是判断进度最直接的信号。</p>
+          <a href="https://www.spacex.com" target="_blank" rel="noopener">官方 · spacex.com ↗</a>
+        </article>
+        <article class="sector">
+          <div class="s-glyph">◎</div>
+          <h3>载人飞船 · 龙飞船<small>DRAGON</small></h3>
+          <p>负责把宇航员送往空间站的载人飞船，也是本站域名的灵感来源之一。它让美国本土载人航天在航天飞机退役后重新接上，是商业载人的代表作。</p>
+          <a href="https://www.spacex.com" target="_blank" rel="noopener">官方 · spacex.com ↗</a>
+        </article>
+        <article class="sector">
+          <div class="s-glyph">G</div>
+          <h3>超级智能<small>SPACEXSI · GROK</small></h3>
+          <p>他的人工智能主线：大模型 Grok 以及背后的超算训练。2026 年这条线动作最密——更名、新模型、合作伙伴网络，本站动态里占了最大比重。</p>
+          <a href="https://spacexsi.com" target="_blank" rel="noopener">官方 · spacexsi.com ↗</a>
+        </article>
+        <article class="sector">
+          <div class="s-glyph">⌁</div>
+          <h3>脑接口<small>NEURALINK</small></h3>
+          <p>把芯片植入大脑，让瘫痪患者用意念控制设备。临床试验参与者人数、手术方式的每一次改进，都是这条线最值得盯的进展指标。</p>
+          <a href="https://neuralink.com" target="_blank" rel="noopener">官方 · neuralink.com ↗</a>
+        </article>
+        <article class="sector">
+          <div class="s-glyph">⚡</div>
+          <h3>电动车与能源<small>TESLA</small></h3>
+          <p>从电动车到储能和太阳能，这条线把「可持续能源」做成了量产的生意。它也是马斯克商业版图里离普通消费者最近的一块。</p>
+          <a href="https://www.tesla.com" target="_blank" rel="noopener">官方 · tesla.com ↗</a>
+        </article>
+        <article class="sector">
+          <div class="s-glyph">≋</div>
+          <h3>卫星互联网 · 星链<small>STARLINK</small></h3>
+          <p>用成千上万颗低轨卫星织一张覆盖全球的网。星舰每次试飞顺带部署的星链卫星，就是在给这张网添砖加瓦，两条线其实是一盘棋。</p>
+          <a href="https://www.starlink.com" target="_blank" rel="noopener">官方 · starlink.com ↗</a>
+        </article>
+        <article class="sector">
+          <div class="s-glyph">𝕏</div>
+          <h3>X 平台<small>X · SOCIAL</small></h3>
+          <p>他的发声主阵地：发射预告、产品消息、临时起意的想法，往往先出现在这里。追踪他的动态，绕不开这个平台。</p>
+          <a href="https://x.com" target="_blank" rel="noopener">官方 · x.com ↗</a>
+        </article>
+      </div>
+
+      <div class="visual-strip" aria-label="图形说明区">
+        <div class="viz" data-word="ORBIT">
+          <h3>为什么这些板块要放在一起看</h3>
+          <p>火箭负责把东西送上天，星链是送上天的东西本身，龙飞船负责送人，超级智能和脑接口决定人和机器如何协作，电动车与能源管地面上的日子，X 负责把这一切讲给全世界听——它们不是八家孤立的公司，而是一张互相供血的网。</p>
+          <div class="orbit" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <div class="viz-caption">图形示意（本站绘制，非实拍照片）：轨道与节点，象征各板块互联。</div>
+        </div>
+        <div class="viz" data-word="2026">
+          <h3>2026 年的主线</h3>
+          <p>这一年三条线同时提速：星舰进入 V3 阶段并尝试上面级回收；脑接口临床试验人数翻倍增长；人工智能线完成更名并连发新模型。本站的动态流就是按这条主线整理的。</p>
+          <div class="viz-caption">本站不使用来源不明的照片；涉及视觉呈现时一律使用自绘图形并标注说明。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWS -->
+  <section class="news-sec" id="news">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-label">Timeline · 最新动态</div>
+        <h2>最新动态时间线</h2>
+        <p class="sec-desc">按日期从新到旧排列。每条动态包含日期、分类、自撰中文摘要与官方来源链接；摘要是本站的理解，准确信息请点开官方来源核对。</p>
+      </div>
+
+      <div class="filters" role="group" aria-label="按分类筛选动态">
+        <button class="chip" type="button" data-filter="all" aria-pressed="true">全部动态</button>
+        <button class="chip" type="button" data-filter="rocket" aria-pressed="false">火箭</button>
+        <button class="chip" type="button" data-filter="ai" aria-pressed="false">超级智能</button>
+        <button class="chip" type="button" data-filter="brain" aria-pressed="false">脑接口</button>
+      </div>
+
+      <div class="news-list">
+
+        <article class="news-card" data-cat="rocket">
+          <div class="news-date"><b>2026.12</b><small>DEC · 计划中</small><span class="badge plan">计划 / 待确认</span></div>
+          <div>
+            <h3>星舰第 16 次试飞瞄准 12 月中下旬</h3>
+            <p>下一发已经排上日程：<strong>星舰第 16 次试飞计划在 12 月中下旬进行，任务清单里包括部署星链 V3 卫星</strong>。需要提醒的是，试飞日期历来容易因天气、技术检查和审批而滑动，这条先按「计划」记下，等官方确认窗口后再更新。</p>
+            <ul class="news-points">
+              <li>看点一：V3 卫星的部署节奏是否延续上一发的势头</li>
+              <li>看点二：上面级回收能否从「首次成功」变成「稳定复现」</li>
+            </ul>
+            <p class="news-note-line">摘要为本站自撰，详情见官方来源。</p>
+          </div>
+          <a class="src-link" href="https://www.spacex.com" target="_blank" rel="noopener">官方来源 · spacex.com ↗</a>
+        </article>
+
+        <article class="news-card" data-cat="brain">
+          <div class="news-date"><b>2026.11.25</b><small>NOV · 脑接口</small><span class="badge brain">脑接口</span></div>
+          <div>
+            <h3>Neuralink 关键性临床试验 LINK 获 FDA 批准</h3>
+            <p>脑接口这条线迈出关键一步：<strong>Neuralink 针对 ALS（渐冻症）患者的「关键性临床试验」LINK 已获美国 FDA 批准启动</strong>。从早期可行性试验走向关键性试验，意味着研究开始按更严格的规模验证效果。同时，其植入参与者总数在 2026 年内已超过 30 人，推进速度明显比前两年快。</p>
+            <ul class="news-points">
+              <li>对象：ALS 患者群体，是脑接口最迫切的应用场景之一</li>
+              <li>信号：参与者破 30 人 + 关键性试验获批，临床化进程提速</li>
+            </ul>
+            <p class="news-note-line">摘要为本站自撰，详情见官方来源。</p>
+          </div>
+          <a class="src-link" href="https://neuralink.com" target="_blank" rel="noopener">官方来源 · neuralink.com ↗</a>
+        </article>
+
+        <article class="news-card" data-cat="rocket">
+          <div class="news-date"><b>2026.11.13</b><small>NOV · 火箭</small><span class="badge rocket">火箭 · 里程碑</span></div>
+          <div>
+            <h3>星舰 V3 第 15 次试飞：首次用发射塔回收上面级</h3>
+            <p>这是今年太空线最重的一条：<strong>星舰 V3 完成第 15 次试飞，部署了 26 颗星链 V3 卫星，并首次实现用发射塔回收星舰上面级</strong>。助推器回收早已上演过，上面级回收一直是完全复用拼图里最难的一块——这次拿下，意味着星舰朝「像飞机一样反复飞」的目标又近了一大步。</p>
+            <ul class="news-points">
+              <li>部署：26 颗星链 V3 卫星，发射与组网一次完成</li>
+              <li>突破：上面级首次被发射塔回收，完全复用拼图补上关键一块</li>
+            </ul>
+            <p class="news-note-line">摘要为本站自撰，详情见官方来源。</p>
+          </div>
+          <a class="src-link" href="https://www.spacex.com" target="_blank" rel="noopener">官方来源 · spacex.com ↗</a>
+        </article>
+
+        <article class="news-card" data-cat="ai">
+          <div class="news-date"><b>2026.10.22</b><small>OCT · 超级智能</small><span class="badge ai">超级智能</span></div>
+          <div>
+            <h3>SpaceXSI 公布「超级智能合作伙伴网络」</h3>
+            <p>人工智能线开始向外开放：<strong>SpaceXSI 公布了「超级智能合作伙伴网络」，面向企业与机构开放合作</strong>。本站的理解是，这标志着它不再只做自家产品，而是想把自己的模型与算力变成一个供外部接入的平台，后续首批伙伴名单值得继续盯。</p>
+            <ul class="news-points">
+              <li>对象：企业与机构，而非个人用户</li>
+              <li>看点：从「产品」走向「生态」的转折点</li>
+            </ul>
+            <p class="news-note-line">摘要为本站自撰，详情见官方来源。</p>
+          </div>
+          <a class="src-link" href="https://spacexsi.com" target="_blank" rel="noopener">官方来源 · spacexsi.com ↗</a>
+        </article>
+
+        <article class="news-card" data-cat="ai">
+          <div class="news-date"><b>2026.10</b><small>OCT · 超级智能</small><span class="badge ai">超级智能 · 更名</span></div>
+          <div>
+            <h3>xAI 正式更名为 SpaceXSI，官网启用新域名</h3>
+            <p>一个容易被忽略但分量很重的动作：<strong>xAI 品牌在 2026 年 10 月正式更名为 SpaceXSI（SpaceX Super Intelligence）</strong>，官网启用 spacexsi.com，原 x.ai 跳转至新站。把人工智能业务的名字直接挂上 SpaceX 的招牌，信号很明确——AI 不再是旁支，而是被摆到了与太空同等的位置。这也是本站域名构思的由来。</p>
+            <ul class="news-points">
+              <li>新名：SpaceXSI = SpaceX Super Intelligence</li>
+              <li>变化：官网迁移至 spacexsi.com，旧域名跳转</li>
+            </ul>
+            <p class="news-note-line">摘要为本站自撰，详情见官方来源。</p>
+          </div>
+          <a class="src-link" href="https://spacexsi.com" target="_blank" rel="noopener">官方来源 · spacexsi.com ↗</a>
+        </article>
+
+        <article class="news-card" data-cat="ai">
+          <div class="news-date"><b>2026.09.21</b><small>SEP · 超级智能</small><span class="badge ai">超级智能 · 模型</span></div>
+          <div>
+            <h3>SpaceXSI 发布新一代模型 Grok 4.7</h3>
+            <p><strong>SpaceXSI 发布了新一代模型 Grok 4.7</strong>，这是它在更名前后衔接的一次大版本更新。对普通用户来说，最直接的感受方式不是看发布说明，而是打开对话实际聊一轮：复杂问题的推理连贯性、多步任务的完成度，是这类升级最先被感知到的地方。</p>
+            <ul class="news-points">
+              <li>定位：该阶段的旗舰模型，支撑其对话等产品线</li>
+              <li>本站看法：版本节奏稳定，说明背后算力供给跟得上</li>
+            </ul>
+            <p class="news-note-line">摘要为本站自撰，详情见官方来源。</p>
+          </div>
+          <a class="src-link" href="https://spacexsi.com" target="_blank" rel="noopener">官方来源 · spacexsi.com ↗</a>
+        </article>
+
+        <article class="news-card" data-cat="ai">
+          <div class="news-date"><b>2026.09.01</b><small>SEP · 超级智能</small><span class="badge ai">超级智能 · 安全</span></div>
+          <div>
+            <h3>SpaceXSI 发布前沿生物安全相关说明</h3>
+            <p>在发布更强模型之前，它先谈了风险：<strong>SpaceXSI 发布了关于前沿生物安全的说明，介绍其在生物安全领域的做法</strong>——当模型开始能处理生物学问题时，如何区分正当科研与危险滥用，并把防护机制做在前面。本站把这条收进来，是因为它和一个月后的合作伙伴网络正好呼应：开放之前，先立规矩。</p>
+            <ul class="news-points">
+              <li>主题：强模型在生物领域的能力边界与防护</li>
+              <li>顺序值得注意：先发安全说明，再发模型、再开放合作</li>
+            </ul>
+            <p class="news-note-line">摘要为本站自撰，详情见官方来源。</p>
+          </div>
+          <a class="src-link" href="https://spacexsi.com" target="_blank" rel="noopener">官方来源 · spacexsi.com ↗</a>
+        </article>
+
+        <article class="news-card" data-cat="brain">
+          <div class="news-date"><b>2026.06.30</b><small>JUN · 脑接口</small><span class="badge brain">脑接口 · 手术</span></div>
+          <div>
+            <h3>Neuralink 完成首例「经硬脑膜」植入手术</h3>
+            <p>手术方式上的一次实质改进：<strong>Neuralink 完成了首例「经硬脑膜」植入——电极线穿过完整的硬脑膜进行植入</strong>。按本站的理解，少了切开硬脑膜这一步，手术的复杂度和风险都有望下降，这对未来把植入推广到更多患者至关重要。</p>
+            <ul class="news-points">
+              <li>变化：电极线穿过完整硬脑膜植入，流程更简</li>
+              <li>意义：可规模化，是脑接口走出实验室的前提之一</li>
+            </ul>
+            <p class="news-note-line">摘要为本站自撰，详情见官方来源。</p>
+          </div>
+          <a class="src-link" href="https://neuralink.com" target="_blank" rel="noopener">官方来源 · neuralink.com ↗</a>
+        </article>
+
+        <article class="news-card" data-cat="brain">
+          <div class="news-date"><b>2026.01.28</b><small>JAN · 脑接口</small><span class="badge brain">脑接口 · 临床</span></div>
+          <div>
+            <h3>Neuralink 宣布全球已有 21 名参与者接受植入</h3>
+            <p>这是本站今年追踪的起点数据：<strong>Neuralink 宣布全球已有 21 名临床试验参与者接受了 Telepathy（N1）植入</strong>。把它和 11 月的「超过 30 人」放在一起看，就能算出这条线今年的推进速度——这也是本站坚持按时间线记录数字的原因：单条新闻看不出趋势，连起来看才行。</p>
+            <ul class="news-points">
+              <li>数据：21 名参与者（年初）→ 超过 30 人（年内）</li>
+              <li>产品：Telepathy（N1）植入体</li>
+            </ul>
+            <p class="news-note-line">摘要为本站自撰，详情见官方来源。</p>
+          </div>
+          <a class="src-link" href="https://neuralink.com" target="_blank" rel="noopener">官方来源 · neuralink.com ↗</a>
+        </article>
+
+      </div>
+      <p class="feed-note">说明：以上日期为各官方渠道标注或本站记录的日期；计划类动态（如试飞窗口）可能调整，本站会随官方确认更新。摘要均为本站自撰整理，可能存在理解偏差，准确信息请以官方来源为准。</p>
+    </div>
+  </section>
+
+  <!-- DUAL CARDS -->
+  <section id="about" style="padding-bottom:0">
+    <div class="wrap">
+      <div class="dual">
+        <div class="dual-card light">
+          <div class="k">WHY WE TRACK</div>
+          <h3>为什么追踪他</h3>
+          <p>因为很少有一个人，能同时把火箭回收、载人飞船、脑机接口和人工智能这四件「本该慢慢来」的事，推着以季度为单位往前跑。站在粉丝的视角，追踪他的动态不只是看热闹：每一次试飞数据、每一位新植入的参与者、每一个新模型版本，都是在亲眼看着几条技术曲线陡起来。本站想做的，就是把这些散落在各家官网的进展，按时间收拢到一页中文里，让同样感兴趣的人不用到处翻。</p>
+          <ul>
+            <li>发射与试飞：成败都记，数据说话</li>
+            <li>临床进展：只记官方公布的人数与节点</li>
+            <li>模型与产品：记版本，也记它背后的算力与开放节奏</li>
+          </ul>
+        </div>
+        <div class="dual-card dark">
+          <div class="k">ABOUT THIS SITE</div>
+          <h3>本站说明</h3>
+          <p>本站 spacexsidragon.com 是个人粉丝自发维护的非官方追踪站，与 SpaceX、Tesla、Neuralink、SpaceXSI 等任何公司没有隶属、授权或合作关系。本站不发布原创「新闻」，只做一件事：把各公司官网的公开动态，用中文摘要重新讲一遍，并附上官方原文链接。</p>
+          <ul>
+            <li>内容形式：自撰摘要 + 日期 + 官方链接，不复制官网原文</li>
+            <li>图片说明：本站不使用来源不明的照片与各公司 Logo；视觉元素均为自绘图形并标注「示意」</li>
+            <li>如需引用，请直接链接官方来源，而非本站摘要</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOLLOW -->
+  <section class="start-sec" id="follow">
+    <div class="wrap">
+      <div class="start-grid">
+        <div>
+          <div class="sec-label">Follow · 开始关注</div>
+          <h2 style="margin:10px 0 22px">想跟上，先关注这些官方渠道</h2>
+          <ul class="checklist">
+            <li><span class="tick">✓</span><div><b>SpaceX 官网</b><span>发射安排、星舰与龙飞船任务的一手页面：<a href="https://www.spacex.com" target="_blank" rel="noopener">spacex.com</a></span></div></li>
+            <li><span class="tick">✓</span><div><b>SpaceXSI 官网</b><span>Grok 模型发布与合作动态的官方出处：<a href="https://spacexsi.com" target="_blank" rel="noopener">spacexsi.com</a></span></div></li>
+            <li><span class="tick">✓</span><div><b>Neuralink 官网</b><span>临床试验进展与患者招募的官方渠道：<a href="https://neuralink.com" target="_blank" rel="noopener">neuralink.com</a></span></div></li>
+            <li><span class="tick">✓</span><div><b>Tesla 官网</b><span>电动车、储能与能源产品的官方信息：<a href="https://www.tesla.com" target="_blank" rel="noopener">tesla.com</a></span></div></li>
+            <li><span class="tick">✓</span><div><b>星链官网</b><span>卫星互联网的覆盖与服务动态：<a href="https://www.starlink.com" target="_blank" rel="noopener">starlink.com</a></span></div></li>
+            <li><span class="tick">✓</span><div><b>X 平台官方账号动态</b><span>发射预告与突发消息往往先在这里出现：<a href="https://x.com" target="_blank" rel="noopener">x.com</a></span></div></li>
+          </ul>
+        </div>
+        <div class="start-box">
+          <h3>2026 年追踪主线速览</h3>
+          <p>把今年的九条动态连起来看，三条主线一目了然：</p>
+          <ul class="timeline-mini">
+            <li><span class="mono">火箭</span><span><b>星舰 V3</b> — 第 15 次试飞回收上面级，第 16 次在路上</span></li>
+            <li><span class="mono">脑接口</span><span><b>Neuralink</b> — 参与者 21 → 30+，关键性试验获批</span></li>
+            <li><span class="mono">智能</span><span><b>SpaceXSI</b> — 更名、Grok 4.7、合作伙伴网络接连落地</span></li>
+            <li><span class="mono">持续</span><span><b>星链组网</b> — 借星舰试飞批量部署 V3 卫星</span></li>
+          </ul>
+          <p style="margin-top:18px">本站的更新节奏：<strong style="color:#fff">官方有新动态，就补一条摘要进来</strong>；没有动静时不硬凑内容。想第一时间看到，还是建议直接关注左侧的官方渠道，本站做的是中文整理与串联。</p>
+          <a class="btn btn-primary" style="margin-top:20px" href="#news">回到最新动态 ↑</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">SPACEXSIDRAGON<span style="color:var(--accent)">.COM</span></div>
+        <p class="foot-desc">非官方粉丝追踪站：追踪埃隆·马斯克旗下火箭、星舰、龙飞船、超级智能、脑接口、电动车与星链的公开动态，整理成带日期的中文摘要，附官方来源链接。</p>
+      </div>
+      <div>
+        <h4>本站导航</h4>
+        <ul>
+          <li><a href="#sectors">事业板块</a></li>
+          <li><a href="#news">最新动态</a></li>
+          <li><a href="#about">关于本站</a></li>
+          <li><a href="#follow">开始关注</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>官方来源汇总</h4>
+        <ul>
+          <li><a href="https://www.spacex.com" target="_blank" rel="noopener">SpaceX · spacex.com ↗</a></li>
+          <li><a href="https://spacexsi.com" target="_blank" rel="noopener">SpaceXSI · spacexsi.com ↗</a></li>
+          <li><a href="https://neuralink.com" target="_blank" rel="noopener">Neuralink · neuralink.com ↗</a></li>
+          <li><a href="https://www.tesla.com" target="_blank" rel="noopener">Tesla · tesla.com ↗</a></li>
+          <li><a href="https://www.starlink.com" target="_blank" rel="noopener">Starlink · starlink.com ↗</a></li>
+          <li><a href="https://x.com" target="_blank" rel="noopener">X · x.com ↗</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="foot-disclaimer" role="note">
+      <strong>非官方声明（请务必阅读）：</strong>本站 spacexsidragon.com 是个人粉丝自发维护的非官方动态追踪站，<strong>与 SpaceX、Tesla、Neuralink、SpaceXSI 以及埃隆·马斯克本人没有任何隶属、授权或合作关系</strong>，不是上述任何主体的官方网站。本站出现的公司与产品名称仅用于指代所追踪的公开动态，其商标与权利归各自权利方所有。本站全部动态均为自撰中文摘要加官方链接，不复制任何官网原文，不构成官方信息；准确内容请以各官方来源为准。本站不使用各公司 Logo，也不使用来源不明的照片，视觉元素均为自绘图形并已标注说明。
+    </div>
+
+    <div class="foot-bottom">
+      <span>© 2026 SpaceXSIDragon.com · 非官方粉丝追踪站</span>
+      <span class="mono">FAN-MADE TRACKER · 内容整理于 2026-12-07</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // Starfield
+  var canvas = document.getElementById('stars');
+  var ctx = canvas.getContext('2d');
+  var stars = [], W, H, reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function resize(){
+    W = canvas.width = canvas.offsetWidth;
+    H = canvas.height = canvas.offsetHeight;
+    stars = [];
+    var n = Math.min(140, Math.floor(W*H/9000));
+    for(var i=0;i<n;i++){ stars.push({x:Math.random()*W, y:Math.random()*H, r:Math.random()*1.3+0.3, s:Math.random()*0.25+0.05, p:Math.random()*Math.PI*2}); }
+  }
+  function draw(t){
+    ctx.clearRect(0,0,W,H);
+    for(var i=0;i<stars.length;i++){
+      var st = stars[i];
+      var a = 0.35 + 0.55*Math.abs(Math.sin(t/1400 + st.p));
+      ctx.globalAlpha = a;
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath(); ctx.arc(st.x, st.y, st.r, 0, Math.PI*2); ctx.fill();
+      st.y += st.s; if(st.y > H+2){ st.y = -2; st.x = Math.random()*W; }
+    }
+    ctx.globalAlpha = 1;
+    if(!reduced) requestAnimationFrame(draw);
+  }
+  resize(); window.addEventListener('resize', resize);
+  requestAnimationFrame(draw);
+
+  // News filter
+  var chips = document.querySelectorAll('.chip');
+  var cards = document.querySelectorAll('.news-card');
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.setAttribute('aria-pressed','false'); });
+      chip.setAttribute('aria-pressed','true');
+      var f = chip.getAttribute('data-filter');
+      cards.forEach(function(card){
+        var show = (f === 'all' || card.getAttribute('data-cat') === f);
+        card.classList.toggle('hidden', !show);
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>
