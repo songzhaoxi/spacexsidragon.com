@@ -64,10 +64,13 @@
   .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line2)}
   #stars{position:absolute;inset:0;width:100%;height:100%;opacity:.85}
   .hero-glow{position:absolute;width:720px;height:720px;right:-220px;top:-260px;background:radial-gradient(circle,rgba(255,74,31,.22) 0%,rgba(255,74,31,0) 62%);pointer-events:none}
-  .hero-inner{position:relative;padding-top:72px;padding-bottom:64px}
+  .hero-inner{position:relative;padding-top:72px;padding-bottom:64px;min-height:calc(100svh - 110px);display:flex;flex-direction:column;justify-content:center}
+  .hero-wordmark{font-weight:900;font-size:clamp(46px,10.8vw,154px);line-height:.95;letter-spacing:-.015em;margin:26px 0 0}
+  .hero-wordmark span{color:var(--accent)}
+  .hero-kicker{margin:14px 0 0;color:var(--muted);letter-spacing:.26em;font-size:12.5px;line-height:2}
   .hero-tag{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:12.5px;letter-spacing:.12em;color:var(--muted);background:rgba(255,255,255,.03)}
   .hero-tag i{width:7px;height:7px;border-radius:50%;background:var(--teal);display:block;box-shadow:0 0 0 5px rgba(62,230,196,.15)}
-  h1.hero-title{margin:22px 0 0;font-size:clamp(34px,6.4vw,76px);line-height:1.08;font-weight:900;letter-spacing:-.01em}
+  h1.hero-title{margin:24px 0 0;font-size:clamp(40px,7.4vw,92px);line-height:1.06;font-weight:900;letter-spacing:-.01em}
   h1.hero-title em{font-style:normal;color:var(--accent)}
   .hero-sub{margin:22px 0 0;max-width:700px;font-size:clamp(16px,2vw,19px);color:var(--muted);line-height:1.75}
   .hero-sub strong{color:#fff}
@@ -84,11 +87,11 @@
   .stat small{display:block;margin-top:7px;color:var(--muted);font-size:13px;line-height:1.45}
   @media(max-width:760px){.hero-stats{grid-template-columns:1fr 1fr}.hero-inner{padding-top:52px;padding-bottom:44px}}
 
-  section{padding:72px 0}
-  .sec-head{margin-bottom:30px}
+  section{padding:112px 0}
+  .sec-head{margin-bottom:48px}
   .sec-label{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.22em;color:var(--accent);text-transform:uppercase}
-  h2{margin:10px 0 0;font-size:clamp(28px,4.4vw,44px);line-height:1.12;font-weight:900;letter-spacing:-.01em}
-  .sec-desc{margin:12px 0 0;color:var(--muted);max-width:700px;font-size:16px}
+  h2{margin:14px 0 0;font-size:clamp(34px,5.4vw,60px);line-height:1.1;font-weight:900;letter-spacing:-.01em}
+  .sec-desc{margin:18px 0 0;color:var(--muted);max-width:700px;font-size:17px}
 
   /* Sectors */
   .sectors{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
@@ -111,21 +114,21 @@
 
   /* News timeline */
   .news-sec{background:var(--bg2);border-top:1px solid var(--line2);border-bottom:1px solid var(--line2)}
-  .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+  .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:30px}
   .chip{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:999px;padding:10px 18px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;display:inline-flex;align-items:center}
   .chip[aria-pressed="true"]{background:#fff;color:#000;border-color:#fff}
-  .news-list{display:flex;flex-direction:column;gap:14px}
-  .news-card{background:var(--panel);border:1px solid var(--line2);border-radius:var(--radius);padding:26px;display:grid;grid-template-columns:150px 1fr auto;gap:24px;align-items:start}
-  @media(max-width:760px){.news-card{grid-template-columns:1fr;gap:12px;padding:22px}}
+  .news-list{display:flex;flex-direction:column;gap:0;border-bottom:1px solid var(--line)}
+  .news-card{background:transparent;border:0;border-top:1px solid var(--line);border-radius:0;padding:40px 8px;display:grid;grid-template-columns:170px 1fr auto;gap:30px;align-items:start}
+  @media(max-width:760px){.news-card{grid-template-columns:1fr;gap:12px;padding:30px 4px}}
   .news-date{font-family:"JetBrains Mono",monospace}
-  .news-date b{display:block;font-size:24px;line-height:1.1}
+  .news-date b{display:block;font-size:27px;line-height:1.1}
   .news-date small{display:block;margin-top:6px;color:var(--muted2);font-size:12px;letter-spacing:.08em}
   .badge{display:inline-block;margin-top:12px;font-size:11.5px;font-weight:700;letter-spacing:.06em;padding:4px 9px;border-radius:999px;border:1px solid var(--line)}
   .badge.rocket{color:#ffb199;border-color:rgba(255,74,31,.5)}
   .badge.ai{color:#c3d2ff;border-color:rgba(157,180,255,.45)}
   .badge.brain{color:#8ff5dd;border-color:rgba(62,230,196,.4)}
   .badge.plan{color:#ffd98a;border-color:rgba(255,194,75,.45)}
-  .news-card h3{margin:0;font-size:clamp(19px,2.5vw,25px);font-weight:900;line-height:1.35}
+  .news-card h3{margin:0;font-size:clamp(21px,2.8vw,30px);font-weight:900;line-height:1.32}
   .news-card p{margin:10px 0 0;color:var(--muted);font-size:15px;max-width:660px}
   .news-card p strong{color:#e8ecea}
   .news-points{margin:12px 0 0;padding:0;list-style:none}
@@ -231,6 +234,8 @@
     <div class="hero-glow" aria-hidden="true"></div>
     <div class="wrap hero-inner">
       <span class="hero-tag"><i></i> 粉丝维护 · 追踪中 · 最近整理 2026-12-07</span>
+      <div class="hero-wordmark">SPACE<span>XSI</span>DRAGON</div>
+      <p class="hero-kicker">ROCKETS · DRAGON · SUPER INTELLIGENCE · NEURALINK · TESLA · STARLINK · X</p>
       <h1 class="hero-title">追踪埃隆·马斯克的<br><em>每一次发射与突破</em></h1>
       <p class="hero-sub">本站由粉丝自发维护，专门追踪埃隆·马斯克旗下全部事业的最新动态：<strong>火箭与星舰、龙飞船、超级智能、脑接口、电动车与能源、星链卫星互联网</strong>。每条动态都用中文讲清重点、标明日期，并附上官方来源链接，方便你核对一手信息。</p>
       <div class="hero-cta">
@@ -247,12 +252,6 @@
   </div>
 
   <!-- SECTORS -->
-  <div style="border-bottom:1px solid var(--line2);padding:38px 0 30px;overflow:hidden">
-    <div class="wrap">
-      <div style="font-weight:900;font-size:clamp(36px,8.2vw,104px);line-height:.98;letter-spacing:-.01em">SPACE<span style="color:var(--accent)">XSI</span>DRAGON</div>
-      <p style="margin:14px 0 0;color:var(--muted);letter-spacing:.26em;font-size:12.5px;line-height:2">ROCKETS · DRAGON · SUPER INTELLIGENCE · NEURALINK · TESLA · STARLINK · X</p>
-    </div>
-  </div>
   <section id="sectors">
     <div class="wrap">
       <div class="sec-head">
