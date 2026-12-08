@@ -128,6 +128,8 @@
   .badge.ai{color:#c3d2ff;border-color:rgba(157,180,255,.45)}
   .badge.brain{color:#8ff5dd;border-color:rgba(62,230,196,.4)}
   .badge.plan{color:#ffd98a;border-color:rgba(255,194,75,.45)}
+  .badge.company{color:#e2b8ff;border-color:rgba(196,120,255,.45)}
+  .badge.sat{color:#a8d8ff;border-color:rgba(110,180,255,.45)}
   .news-card h3{margin:0;font-size:clamp(21px,2.8vw,30px);font-weight:900;line-height:1.32}
   .news-card p{margin:10px 0 0;color:var(--muted);font-size:15px;max-width:660px}
   .news-card p strong{color:#e8ecea}
@@ -235,7 +237,7 @@
     <canvas id="stars" aria-hidden="true"></canvas>
     <div class="hero-glow" aria-hidden="true"></div>
     <div class="wrap hero-inner">
-      <span class="hero-tag"><i></i> 粉丝维护 · 追踪中 · 最近整理 2026-12-07</span>
+      <span class="hero-tag"><i></i> 粉丝维护 · 追踪中 · 最近整理 2026-12-08</span>
       <div class="hero-wordmark">SPACE<span>XSI</span>DRAGON</div>
       <p class="hero-kicker">ROCKETS · DRAGON · SUPER INTELLIGENCE · NEURALINK · TESLA · STARLINK · X</p>
       <h1 class="hero-title">追踪埃隆·马斯克的<br><em>每一次发射与突破</em></h1>
@@ -342,9 +344,41 @@
         <button class="chip" type="button" data-filter="rocket" aria-pressed="false">火箭</button>
         <button class="chip" type="button" data-filter="ai" aria-pressed="false">超级智能</button>
         <button class="chip" type="button" data-filter="brain" aria-pressed="false">脑接口</button>
+        <button class="chip" type="button" data-filter="company" aria-pressed="false">公司</button>
+        <button class="chip" type="button" data-filter="satellite" aria-pressed="false">星链</button>
       </div>
 
       <div class="news-list">
+
+        <article class="news-card" data-cat="company">
+          <div class="news-date"><b>2026.12.07</b><small>DEC · 公司</small><span class="badge company">公司 · 并购</span></div>
+          <div>
+            <h3>特斯拉与 SpaceX 终止合并谈判</h3>
+            <p>马斯克商业版图整合的最大悬念落下：<strong>特斯拉与 SpaceX 于 2026 年 12 月 7 日分别向美国证监会提交文件，确认终止合并谈判</strong>——双方特别委员会在估值等核心条款上未能达成一致，谈判正式结束，两个委员会随之解散。这桩若成行将是史上最大规模的并购，两家公司合计市值超过 3.4 万亿美元；消息公布后，特斯拉股价当日跌约 12%。</p>
+            <ul class="news-points">
+              <li>原因：估值等条款谈不拢，双方特别委员会均已解散</li>
+              <li>背景：谈判 10 月启动，马斯克因利益冲突未参与其中</li>
+              <li>后续：两家公司仍在合建 Terafab 芯片厂等项目上保持合作</li>
+            </ul>
+            <p class="news-note-line">摘要为本站自撰，详情见官方来源。</p>
+          </div>
+          <a class="src-link" href="https://www.tesla.com" target="_blank" rel="noopener">官方来源 · tesla.com ↗</a>
+        </article>
+
+        <article class="news-card" data-cat="satellite">
+          <div class="news-date"><b>2026.12.01</b><small>DEC · 星链</small><span class="badge sat">星链 · 安全</span></div>
+          <div>
+            <h3>星链收紧安全标准，约 1000 颗卫星受控离轨</h3>
+            <p>星链在 12 月 1 日宣布提高在轨安全标准：<strong>要求全部卫星与地面保持持续联系，约 1000 颗达不到新标准的卫星将被指令受控离轨</strong>，约占当时在轨总数的 9%。离轨期间卫星仍保持主动避撞能力，再入瞄准远离居民岛屿的公海区域；星链未公布涉及的卫星型号与完成时间表。</p>
+            <ul class="news-points">
+              <li>新标准：全部卫星须与地面保持持续联系</li>
+              <li>规模：约 1000 颗，约占在轨总数（约 1.1 万颗）的 9%</li>
+              <li>方式：受控离轨、保持避撞、瞄准公海再入</li>
+            </ul>
+            <p class="news-note-line">摘要为本站自撰，详情见官方来源。</p>
+          </div>
+          <a class="src-link" href="https://www.starlink.com" target="_blank" rel="noopener">官方来源 · starlink.com ↗</a>
+        </article>
 
         <article class="news-card" data-cat="ai">
           <div class="news-date"><b>2026.11.30</b><small>NOV · 超级智能</small><span class="badge ai">超级智能 · 产品</span></div>
@@ -722,6 +756,7 @@
       </div>
     </div>
   </section>
+
 </main>
 
 <footer>
@@ -759,7 +794,7 @@
 
     <div class="foot-bottom">
       <span>© 2026 SpaceXSIDragon.com · 非官方粉丝追踪站</span>
-      <span class="mono">FAN-MADE TRACKER · 内容整理于 2026-12-07</span>
+      <span class="mono">FAN-MADE TRACKER · 内容整理于 2026-12-08</span>
     </div>
   </div>
 </footer>
